@@ -80,33 +80,12 @@ a{color:var(--blue)}
 .btn-purple{background:#d8b4fe;box-shadow:0 3px 0 #6d28d9}
 .btn-pink{background:#f9a8d4;box-shadow:0 3px 0 #be185d}
 .btn-yellow{background:#fde047;box-shadow:0 3px 0 #ca8a04}
-.btn-teal{background:#5eead4;box-shadow:0 3px 0 #0f766e}
 .btn-ghost{background:#fff;border:2px solid var(--line);box-shadow:var(--shadow)}
 .btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .btn-row .btn{flex:1 1 120px}
 
 .controls{position:sticky;bottom:0;z-index:8;background:rgba(232,244,255,.97);border-top:1px solid #cfe3f5;padding:8px 14px calc(8px + var(--safe-bottom));margin:0 -14px}
-.controls .side-actions{margin:0 0 8px}
-
-.side-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
-.side-actions .btn{flex:1 1 140px;min-height:48px;font-size:18px}
-
-/* 全部過程 */
-.overview{background:#fffdf7;border:3px solid #f6d27a;border-radius:18px;padding:14px 14px 8px}
-.overview h2{margin:0 0 10px;font-size:22px}
-.flow{display:flex;flex-direction:column;gap:10px}
-.flow-block{border-radius:16px;padding:10px 12px;background:#fff}
-.flow-block.evap{background:#fff7ed;border:2px solid #fdba74}
-.flow-block.near{background:#fdf2f8;border:2px solid #f9a8d4}
-.flow-block.high{background:#eff6ff;border:2px solid #93c5fd}
-.flow-k{font-size:14px;font-weight:800;letter-spacing:1px;margin:0 0 6px;color:#9a3412}
-.flow-block.near .flow-k{color:#9d174d}
-.flow-block.high .flow-k{color:#1d4ed8}
-.flow p{margin:0 0 6px;font-size:18px;line-height:1.5;font-weight:650}
-.flow .branch{margin:8px 0;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.8);border:2px dashed #bfdbfe}
-.badge{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:32px;padding:2px 10px;border-radius:999px;font-weight:800;font-size:16px;margin-left:4px;vertical-align:middle}
-.badge-fog{background:#f9a8d4;color:#831843}
-.badge-rain,.badge-snow{background:#7c5cbf;color:#fff}
+.controls .btn-row{margin-top:0}
 
 /* 短練習 */
 .levels{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}

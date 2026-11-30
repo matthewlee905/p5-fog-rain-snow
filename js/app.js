@@ -25,7 +25,7 @@
   var flags = blankFlags();
   var step = "start";
   var history = [];
-  var mode = "observe"; // observe | overview | quiz
+  var mode = "observe"; // observe | quiz
   var quizLevel = "support";
   var quizIndex = 0;
   var quizScore = 0;
@@ -248,7 +248,6 @@
     flags = blankFlags();
     step = "start";
     history = [];
-    hideOverview();
     renderObserve();
   }
 
@@ -452,37 +451,7 @@
     $("btnPrev").disabled = history.length === 0;
     $("btnNext").disabled = !canNext(step);
     $("btnNext").textContent = nextLabel(step);
-
-    var ov = $("btnOverview");
-    if (bothMainPathsDone()) {
-      ov.disabled = false;
-      ov.textContent = "全部過程";
-    } else {
-      ov.disabled = true;
-      ov.textContent = "全部過程（尚未探索完）";
-    }
     renderProgress();
-  }
-
-  function showOverview() {
-    if (!bothMainPathsDone()) return;
-    mode = "overview";
-    $("observeMain").classList.add("hidden");
-    $("overviewPanel").classList.remove("hidden");
-    $("overviewFlow").innerHTML =
-      '<div class="flow-block evap"><p>' + TEXT.evaporate + "</p></div>" +
-      '<div class="flow-block near"><div class="flow-k">近地面</div><p>' + TEXT.fog + ' <span class="badge badge-fog">霧</span></p></div>' +
-      '<div class="flow-block high"><div class="flow-k">高空</div><p>' + TEXT.cloud + "</p>" +
-      '<div class="branch"><p>' + TEXT.heavy + ' <span class="badge badge-rain">降雨</span></p></div>' +
-      '<div class="branch"><p>' + TEXT.iceUp + "</p><p>" + TEXT.iceFall + "</p>" +
-      "<p>" + TEXT.airWarm + ' <span class="badge badge-rain">降雨</span></p>' +
-      "<p>" + TEXT.airCold + ' <span class="badge badge-snow">降雪</span></p>' +
-      "<p>" + TEXT.groundWarm + "</p></div></div>";
-  }
-  function hideOverview() {
-    mode = "observe";
-    $("overviewPanel").classList.add("hidden");
-    $("observeMain").classList.remove("hidden");
   }
 
   /* ---------- 短練習 ---------- */
@@ -814,7 +783,7 @@
     assert(r, step === "start", "起始步驟是 start");
     assert(r, $("captionText").textContent.indexOf("海水受熱，蒸發成水蒸氣") === -1, "開始畫面不顯示蒸發結論");
     assert(r, $("scene").getAttribute("data-step") === "start", "開始畫面 data-step=start");
-    assert(r, $("btnOverview").disabled, "未探索完時全部過程鎖定");
+    assert(r, $("btnOverview") === null && $("btnGoQuiz") === null, "已移除全部過程與去做短練習按鈕");
 
     $("btnNext").click();
     assert(r, step === "evaporate", "下一步到蒸發");
@@ -872,18 +841,7 @@
     assert(r, $("captionText").textContent.indexOf("繼續") === -1, "沒有自編「繼續是雪」句");
 
     assert(r, bothMainPathsDone(), "兩條主要路徑已探索完");
-    assert(r, !$("btnOverview").disabled, "全部過程已解鎖");
-    $("btnOverview").click();
-    assert(r, !$("overviewPanel").classList.contains("hidden"), "顯示全部過程");
-    var ov = $("overviewFlow").textContent;
-    assert(r, ov.indexOf(TEXT.evaporate) !== -1, "總覽含蒸發");
-    assert(r, ov.indexOf(TEXT.fog) !== -1 && ov.indexOf("霧") !== -1, "總覽含近地面成霧");
-    assert(r, ov.indexOf(TEXT.cloud) !== -1, "總覽含成雲");
-    assert(r, ov.indexOf(TEXT.heavy) !== -1, "總覽含積聚降雨");
-    assert(r, ov.indexOf(TEXT.iceUp) !== -1 && ov.indexOf(TEXT.iceFall) !== -1, "總覽含冰晶路徑");
-    assert(r, ov.indexOf(TEXT.airWarm) !== -1 && ov.indexOf(TEXT.airCold) !== -1, "總覽含兩種空氣溫度");
-    assert(r, ov.indexOf(TEXT.groundWarm) !== -1, "總覽含雪變雨");
-    $("btnCloseOverview").click();
+    assert(r, $("overviewPanel") === null && $("btnCloseOverview") === null, "已移除全部過程面板");
 
     // 短練習：支援第 1 題（錯）先答錯再答對；第 2 題答對
     showQuiz();
@@ -973,7 +931,6 @@
   /* 供截圖腳本跳到指定畫面（不在學生介面顯示） */
   window.__gotoShot = function (name) {
     showObserve();
-    hideOverview();
     flags = blankFlags();
     flags.evaporated = true;
     history = ["start"];
@@ -997,13 +954,6 @@
       showQuiz();
       startLevel("basic");
       return;
-    } else if (name === "overview") {
-      flags.fog = true; flags.cloud = true; flags.dropRain = true;
-      flags.iceFormed = true; flags.iceRain = true; flags.iceSnow = true; flags.snowToRain = true;
-      step = "path_pick";
-      renderObserve();
-      showOverview();
-      return;
     }
     renderObserve();
   };
@@ -1017,9 +967,6 @@
     $("btnNext").addEventListener("click", nextLinear);
     $("btnPrev").addEventListener("click", goPrev);
     $("btnRestart").addEventListener("click", restartObserve);
-    $("btnOverview").addEventListener("click", showOverview);
-    $("btnCloseOverview").addEventListener("click", hideOverview);
-    $("btnGoQuiz").addEventListener("click", showQuiz);
     $("btnBackObserve").addEventListener("click", showObserve);
     $("tabObserve").addEventListener("click", showObserve);
     $("tabQuiz").addEventListener("click", showQuiz);
